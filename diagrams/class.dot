@@ -1,0 +1,18 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.6];
+node [shape=record, style="filled", fontname="Times New Roman,", fontsize=11, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman,", fontsize=10, color="#555555"];
+
+t [label="{BonusCalculatorTest\n«JUnit 5, src/test/java»|- DELTA double = 0.01\l|+ boundary tests: boundaryAtEightyPercent(), yearsBonusStartsAfterFiveYears()\l+ composition tests: typicalBonusAtKpi80(), rateCompositionTest(), ratingFiveAddsBonus()\l+ invalid input tests (assertThrows): negativeSalaryMustBeRejected(), negativeKpiMustBeRejected(),\l     kpiAbove100MustBeRejected(), ratingOutOfRangeMustBeRejected(int), negativeYearsMustBeRejected()\l+ parameterized tests (@CsvSource): kpiBoundaryParameterized(…), validBoundaryValues(…)\l+ independence test: testOrderIndependenceTest()\l+ variant 16 A: bonusIsCappedAt50000(), capBoundary(…)\l+ variant 16 B: addCompositionTest()\l}", fillcolor="#E2F0D9", color="#548235"];
+c [label="{BonusCalculator|~ MAX_BONUS double = 50000 \{static final\}\l|+ calculate(EmployeePerformance) double\l    R2: throw IllegalArgumentException\l    R3: kpiPercent() \>= 80 → 0.15, иначе 0.05\l    R1: + 0.05 (rating = 5), + 0.02 (years \> 5)\l    вариант 16 А: Math.min(salary · rate, MAX_BONUS)\l}"];
+p [label="{EmployeePerformance\n«record»|- salary double\l- kpiPercent double\l- rating int\l- years int\l|+ salary(), kpiPercent(), rating(), years()\l}"];
+s [label="{SelfCheck|+ main(String[]) void\l|28 unit-проверок + data-driven data/sample.csv\l+ интерактивный режим -i\l}", fillcolor="#EAF2F8"];
+csv [label="{BonusCsvProcessor|+ process(Path, BonusCalculator) List\<Row\>\l|Row(lineNumber, raw, expected, bonus, error)\l}", fillcolor="#EAF2F8"];
+
+t -> c [label="tests", style=dashed, arrowhead=open];
+c -> p [label="uses", style=dashed, arrowhead=open];
+s -> c [label="uses", style=dashed, arrowhead=open];
+s -> csv [label="uses", style=dashed, arrowhead=open];
+csv -> c [label="uses", style=dashed, arrowhead=open];
+t -> p [label="creates", style=dashed, arrowhead=open];
+}

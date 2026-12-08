@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.4, fontname="Times New Roman,", fontsize=12];
+node [shape=box, style="rounded,filled", fontname="Times New Roman,", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.12,0.08"];
+edge [fontname="Times New Roman,", fontsize=9, color="#555555"];
+
+start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+end [label="Завершение", shape=oval, fillcolor="#FCE4D6", color="#C65911"];
+n1 [label="Прочитать правило R1–R5 и существующий код\n(BonusCalculator.calculate, EmployeePerformance)"];
+n2 [label="A1: Выделить граничные случаи:\nKPI 79.99 / 80.00 (R3); salary 0 / −1, KPI −1 / 101 (R2);\nrating 1 / 5 / 0 / 6; years 5 / 6"];
+nA [label="Вариант 16, часть А: проверить новую границу —\nпотолок премии 50000: 44000 (ниже), 250000 × 0.20 = 50000 (ровно),\n300000 × 0.22 = 66000 → 50000 (выше)", fillcolor="#E2F0D9", color="#548235"];
+n3 [label="Написать тест\n(@Test / @ParameterizedTest + @CsvSource / assertThrows)"];
+n4 [label="Тест падает\nожидаемо?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+n4b [label="Усилить тест: взять значение\nточно на границе (80.00, а не 90)", fillcolor="#FDE9E7", color="#C00000"];
+n5 [label="Исправить минимальный участок реализации\n(> 80 → >= 80; return 0 → throw; Math.min(…, MAX_BONUS))"];
+n6 [label="Запустить весь набор тестов\n(mvn test)"];
+n7 [label="Все тесты\nзелёные?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+n8 [label="Добавить следующий случай\nиз списка A1 / варианта"];
+nB [label="Вариант 16, часть Б: вызвать addCompositionTest() —\nB = S · (K + R + Y): 15000, 20000, 17000, 22000, 12000;\nнадбавки складываются, потолок 50000 сохраняется (R1)", fillcolor="#E2F0D9", color="#548235"];
+dB [label="Композиция\nверна?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+
+start -> n1;
+n1 -> n2;
+n2 -> nA;
+nA -> n3;
+n3 -> n4;
+n4 -> n4b [label="нет (случайно зелёный)"];
+n4b -> n3 [label="back-edge: усилить", constraint=false, color="#C00000", fontcolor="#C00000"];
+n4 -> n5 [label="да (красный)"];
+n5 -> n6;
+n6 -> n7;
+n7 -> n8 [label="нет / есть непроверенные случаи"];
+n8 -> n3 [label="back-edge: следующий тест", constraint=false, color="#2F5597", fontcolor="#2F5597"];
+n7 -> nB [label="да"];
+nB -> dB;
+dB -> n5 [label="нет", constraint=false];
+dB -> end [label="да"];
+}
