@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // Лямбда () -> calculator.calculate(performance) — действие, которое JUnit выполняет внутри assertThrows.
 // Успех — это возникновение IllegalArgumentException. Исходный код молча возвращал 0, и тест был красным.
 @DisplayName("Пункт 6: отрицательная зарплата отклоняется (R2)")
-class Item06_NegativeSalaryTest {
+class Item06_NegativeSalary {
 
     @Test
     @DisplayName("salary −1 → IllegalArgumentException")

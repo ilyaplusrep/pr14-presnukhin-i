@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // Значение на границе допустимо и не должно давать исключение — это отдельный класс эквивалентности,
 // поэтому проверяется отдельно от некорректных −1, 101, 0, 6.
 @DisplayName("Пункт 10: допустимые границы входных данных (R2)")
-class Item10_ValidBoundariesTest {
+class Item10_ValidBoundaries {
 
     @Test
     @DisplayName("salary 0 → 0")

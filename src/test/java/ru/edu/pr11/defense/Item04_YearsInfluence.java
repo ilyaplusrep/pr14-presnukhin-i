@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // Правило years > 5: при 5 годах надбавки нет, при 6 есть +0.02. Если в коде написать years >= 5,
 // первый результат станет 17000 и тест упадёт — он ловит ошибку оператора на границе 5/6.
 @DisplayName("Пункт 4: влияние стажа на премию")
-class Item04_YearsInfluenceTest {
+class Item04_YearsInfluence {
 
     @Test
     @DisplayName("стаж 5 → 15000, стаж 6 → 17000, разница 2000")

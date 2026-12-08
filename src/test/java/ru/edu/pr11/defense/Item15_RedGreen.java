@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // Вручную: поменять оператор в BonusCalculator.java, запустить этот класс, вернуть оператор, запустить снова.
 // На Activity-диаграмме: «Написать тест» → «Тест падает ожидаемо? да» → «Исправить минимальный участок» → «Все зелёные».
 @DisplayName("Пункт 15: Red → Green на границе KPI 80.00")
-class Item15_RedGreenTest {
+class Item15_RedGreen {
 
     @Test
     @DisplayName("KPI 80.00 → 15000 (красный при > 80, зелёный при >= 80)")

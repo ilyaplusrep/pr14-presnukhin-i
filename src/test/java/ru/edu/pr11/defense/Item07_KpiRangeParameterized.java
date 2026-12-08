@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // −1 нарушает нижнюю границу, 101 — верхнюю одного и того же диапазона. Это проверка допустимости
 // значения (исключение), а не выбор коэффициента на границе 80 (там исключения нет, меняется ставка).
 @DisplayName("Пункт 7: KPI вне диапазона 0–100 (R2)")
-class Item07_KpiRangeParameterizedTest {
+class Item07_KpiRangeParameterized {
 
     @ParameterizedTest(name = "[{index}] KPI {0} → IllegalArgumentException")
     @CsvSource({"-1", "101"})

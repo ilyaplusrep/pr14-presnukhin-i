@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // Неизменны salary 100000, KPI 80, стаж 2; меняется только рейтинг. Проверка диапазона (исключение)
 // отличается от надбавки за рейтинг 5 (+0.05): 5 — допустимое значение и одновременно условие надбавки.
 @DisplayName("Пункт 8: рейтинг вне диапазона 1–5 (R2)")
-class Item08_RatingRangeParameterizedTest {
+class Item08_RatingRangeParameterized {
 
     @ParameterizedTest(name = "[{index}] rating {0} → IllegalArgumentException")
     @CsvSource({"0", "6"})

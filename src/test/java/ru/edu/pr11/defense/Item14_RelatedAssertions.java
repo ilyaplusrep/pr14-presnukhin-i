@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // Все три описывают одно поведение — влияние рейтинга, поэтому допустимы в одном методе.
 // Разделять на отдельные методы нужно, когда утверждения проверяют разные самостоятельные правила (см. пункт 13).
 @DisplayName("Пункт 14: связанные утверждения в одном тесте")
-class Item14_RelatedAssertionsTest {
+class Item14_RelatedAssertions {
 
     @Test
     @DisplayName("рейтинг 4 и 5: 15000, 20000, разница 5000")

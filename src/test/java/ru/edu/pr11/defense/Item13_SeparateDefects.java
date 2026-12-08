@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // какое ограничение нарушено. Отдельные методы локализуют ошибку по имени. Параметризованный тест —
 // это несколько наборов данных одного правила (например, рейтинг 0 и 6), а не смесь разных дефектов.
 @DisplayName("Пункт 13: отдельный тест на каждый дефект (R5)")
-class Item13_SeparateDefectsTest {
+class Item13_SeparateDefects {
 
     @Test
     @DisplayName("KPI −1 → IllegalArgumentException")

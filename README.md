@@ -33,7 +33,6 @@ src/main/java/ru/edu/pr11/
   SelfCheck.java                  28 unit-проверок без JUnit + data/sample.csv + ввод пути (-i)
 src/test/java/ru/edu/pr11/
   BonusCalculatorTest.java        основной набор: 16 методов, 27 запусков
-  defense/Item01…Item20           по файлу на каждый пункт таблицы защиты 8.2
 data/sample.csv                   salary;kpi;rating;years;expected
 diagrams/                         activity.dot/.png, class.dot/.png
 ```
@@ -43,7 +42,7 @@ diagrams/                         activity.dot/.png, class.dot/.png
 Нужны JDK 21+ и Maven 3.9+ (или IntelliJ IDEA — Maven в неё встроен).
 
 ```
-mvn test                                   # все тесты: BonusCalculatorTest + defense, 66 запусков
+mvn test                                   # все тесты, 27 запусков
 mvn test -Dtest=BonusCalculatorTest        # только основной набор
 ```
 
@@ -58,31 +57,3 @@ run_interactive.bat   |  ./run_selfcheck.sh -i     # затем путь к CSV 
 
 `expected` в sample.csv — ожидаемая премия или `FAIL` (ожидается исключение). Строка без `expected`
 просто рассчитывается. `#` — комментарий, в том числе в конце строки.
-
-## Пункты защиты (таблица 8.2)
-
-Каждый файл в `src/test/java/ru/edu/pr11/defense` самостоятелен: ненужные можно удалить, остальное
-соберётся. Запуск: `run_item.bat N` / `./run_item.sh N` (или стрелка в IDEA).
-
-| № | Файл | Что показывает |
-|---|---|---|
-| 1 | Item01_FirstTest | первый тест: (100000, 80, 4, 2) → 15000 |
-| 2 | Item02_CompositionTest | R1: (100000, 80, 5, 6) → 22000 |
-| 3 | Item03_RatingInfluenceTest | рейтинг 4 → 15000, 5 → 20000 |
-| 4 | Item04_YearsInfluenceTest | стаж 5 → 15000, 6 → 17000 |
-| 5 | Item05_KpiBoundaryParameterizedTest | `@ParameterizedTest` + `@CsvSource` на границе 80 |
-| 6 | Item06_NegativeSalaryTest | `assertThrows` для зарплаты −1 |
-| 7 | Item07_KpiRangeParameterizedTest | KPI −1 и 101 |
-| 8 | Item08_RatingRangeParameterizedTest | рейтинг 0 и 6 |
-| 9 | Item09_YearsTest | стаж −1 → исключение, 0 → 15000 |
-| 10 | Item10_ValidBoundariesTest | допустимые границы не дают исключения |
-| 11 | Item11_ExceptionObjectTest | объект исключения из `assertThrows` |
-| 12 | Item12_IndependenceTest | независимость тестов (R4) |
-| 13 | Item13_SeparateDefectsTest | один дефект — один метод (R5) |
-| 14 | Item14_RelatedAssertionsTest | связанные утверждения в одном тесте |
-| 15 | Item15_RedGreenTest | Red → Green: `run_item.bat 15` ломает `>= 80` и возвращает обратно |
-| 16 | Item16_RulesCoverageTest | `@Nested` по правилам R1–R5 |
-| 17 | Item17_MavenSetupTest | pom.xml: junit-jupiter, scope test, surefire; `run_item.bat 17` = `mvn test` |
-| 18 | Item18_CsvDemo | расчёт по sample.csv, строка без expected (main) |
-| 19 | Item19_InteractiveDemo | путь к CSV через `Scanner` (main) |
-| 20 | Item20_MiniSelfCheck | проверка без JUnit: `Math.abs(a − e) < 0.01` (main) |

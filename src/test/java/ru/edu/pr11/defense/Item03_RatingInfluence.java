@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // Меняется только рейтинг, остальные поля одинаковые — так разница показывает вклад одного фактора:
 // рейтинг 5 даёт +0.05, а 0.05 × 100000 = 5000. Три утверждения: оба результата и их разность.
 @DisplayName("Пункт 3: влияние рейтинга на премию")
-class Item03_RatingInfluenceTest {
+class Item03_RatingInfluence {
 
     @Test
     @DisplayName("рейтинг 4 → 15000, рейтинг 5 → 20000, разница 5000")

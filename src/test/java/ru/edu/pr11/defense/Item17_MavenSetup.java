@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 // BUILD SUCCESS — итог всей сборки: все фазы прошли и ни один тест не упал; Failures — отдельные упавшие методы.
 // run_item.bat 17 запускает полный mvn test и показывает содержимое target/surefire-reports.
 @DisplayName("Пункт 17: настройка Maven для JUnit 5")
-class Item17_MavenSetupTest {
+class Item17_MavenSetup {
 
     @Test
     @DisplayName("pom.xml содержит junit-jupiter со scope test и surefire")

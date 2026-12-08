@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // KPI 80 → базовый 0.15, рейтинг 5 → +0.05, стаж 6 (> 5) → +0.02. Коэффициенты складываются: 0.22 × 100000.
 // Если одна надбавка не учтена, получим 20000 или 17000 — тест покажет expected 22000, but was ...
 @DisplayName("Пункт 2: композиция коэффициентов (R1)")
-class Item02_CompositionTest {
+class Item02_Composition {
 
     @Test
     @DisplayName("100000, 80, 5, 6 → 0.15 + 0.05 + 0.02 = 22000")

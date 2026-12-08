@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // Пункт 9. Стаж: −1 отклоняется (assertThrows), 0 допустим (assertEquals 15000).
 // Вместе два теста задают ограничение years >= 0 с обеих сторон границы. При 0 надбавки нет (нужно > 5).
 @DisplayName("Пункт 9: отрицательный и нулевой стаж (R2)")
-class Item09_YearsTest {
+class Item09_Years {
 
     @Test
     @DisplayName("years −1 → IllegalArgumentException")

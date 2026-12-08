@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // Аргументы: класс ожидаемого исключения и Executable-лямбда. assertNotNull подтверждает, что объект получен.
 // Текст сообщения не проверяем: контракт — тип исключения, а формулировка может меняться.
 @DisplayName("Пункт 11: объект исключения из assertThrows")
-class Item11_ExceptionObjectTest {
+class Item11_ExceptionObject {
 
     @Test
     @DisplayName("KPI −1 → получен объект IllegalArgumentException")

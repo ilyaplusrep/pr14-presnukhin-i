@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // Найденный пробел: KPI выше 100 (дефект 5) в каркасе не был описан — добавлен kpiAbove100MustBeRejected.
 // Много тестов ≠ полнота: без 79.99/80.00 двадцать тестов в середине диапазона не поймали бы > 80.
 @DisplayName("Пункт 16: тесты по правилам R1–R5")
-class Item16_RulesCoverageTest {
+class Item16_RulesCoverage {
 
     @Nested
     @DisplayName("R1 — состав премии")

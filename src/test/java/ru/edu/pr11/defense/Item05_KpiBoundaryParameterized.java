@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // salary, kpi, rating, years, expected. Объект сотрудника создаётся заново при каждом запуске.
 // 79.99 < 80 → 0.05 → 5000; 80.00 >= 80 → 0.15 → 15000. В отчёте видно два отдельных результата [1] и [2].
 @DisplayName("Пункт 5: параметризованная граница KPI (R3)")
-class Item05_KpiBoundaryParameterizedTest {
+class Item05_KpiBoundaryParameterized {
 
     @ParameterizedTest(name = "[{index}] KPI {1} → {4}")
     @CsvSource({

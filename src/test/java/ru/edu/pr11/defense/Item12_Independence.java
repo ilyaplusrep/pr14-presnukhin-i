@@ -9,9 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // Пункт 12. Независимость тестов (R4). Нет полей класса и static-состояния: каждый метод сам создаёт
 // EmployeePerformance и BonusCalculator. Поэтому любой метод можно запустить отдельно
-// (mvn test -Dtest=Item12_IndependenceTest#bonusIs15000) или вместе с классом — результат одинаковый.
+// (mvn test -Dtest=Item12_Independence#bonusIs15000) или вместе с классом — результат одинаковый.
 @DisplayName("Пункт 12: независимость тестов (R4)")
-class Item12_IndependenceTest {
+class Item12_Independence {
 
     @Test
     @DisplayName("100000, 80, 4, 2 → 15000 (запускается отдельно)")

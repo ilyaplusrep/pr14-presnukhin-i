@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 // 15000 = 100000 × 0.15: KPI 80 попадает в повышенный коэффициент, рейтинг 4 и стаж 2 надбавок не дают.
 // Запуск: run_item.bat 1  или зелёная стрелка у класса в IDEA.
 @DisplayName("Пункт 1: первый модульный тест")
-class Item01_FirstTest {
+class Item01_First {
 
     @Test
     @DisplayName("100000, 80, 4, 2 → 15000")
